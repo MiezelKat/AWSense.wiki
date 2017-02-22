@@ -15,25 +15,24 @@ To get started with the heart rate recording, you have to take some steps:
 
 1. Add the following snippet to your AppDelegate of the iOS app (Don't forget to import HealthKit in the AppDelegate). This allows to handle the request for HealthKit access:
 
-``` Swift
-func applicationShouldRequestHealthAuthorization(application: UIApplication) {
-    let healthStore = HKHealthStore()
-    healthStore.handleAuthorizationForExtensionWithCompletion {(success, error) -> Void in
-        // Add anything you need here after authorization
-    }
-}
-```
+   ``` Swift
+   func applicationShouldRequestHealthAuthorization(application: UIApplication) {
+       let healthStore = HKHealthStore()
+       healthStore.handleAuthorizationForExtensionWithCompletion {(success, error) -> Void in
+           // Add anything you need here after authorization
+       }
+   }
+   ```
 2. Now actually perform the request for access with the following Snippet at a suitable point in your iOS app (maybe a request button somewhere):
 
-``` Swift
-var healthStore = HKHealthStore()
+   ``` Swift
+   var healthStore = HKHealthStore()
         
-let dataTypes = Set(arrayLiteral: HKQuantityType.quantityType(forIdentifier: HKQuantityTypeIdentifier.heartRate)!) 
-healthStore.requestAuthorization(toShare: nil, read: dataTypes) {
+   let dataTypes = Set(arrayLiteral: HKQuantityType.quantityType(forIdentifier: HKQuantityTypeIdentifier.heartRate)!) 
+   healthStore.requestAuthorization(toShare: nil, read: dataTypes) {
     success, error in
-    // handle the result of the authorization
-}
-```
-
+       // handle the result of the authorization
+   }
+   ```
 3. Set the `NSHealthShareUsageDescription` key in your Info.plist of the iOS app. 
 
