@@ -18,7 +18,7 @@ To get started with the heart rate recording, you have to take some steps:
    ``` Swift
    func applicationShouldRequestHealthAuthorization(application: UIApplication) {
        let healthStore = HKHealthStore()
-       healthStore.handleAuthorizationForExtensionWithCompletion {(success, error) -> Void in
+       healthStore.handleAuthorizationForExtension {(success, error) -> Void in
            // Add anything you need here after authorization
        }
    }
